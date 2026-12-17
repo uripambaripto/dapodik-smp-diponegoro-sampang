@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapodik SMP Diponegoro Sampang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", sans-serif;
+        }
+        .font-display {
+            font-family: "Poppins", sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full bg-white text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 0: LAYAR PEMBUKA / CATATAN SEBELUM MASUK KE BERANDA           -->
+    <!-- ===================================================================== -->
+    <section id="welcomeGateView" class="min-h-screen w-full bg-gradient-to-br from-blue-50 via-sky-50/70 to-teal-50/60 flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-xl rounded-3xl bg-white/95 backdrop-blur-md shadow-xl border border-slate-100 overflow-hidden">
+            <!-- Header Pembuka -->
+            <div class="bg-gradient-to-r from-blue-800 via-sky-600 to-teal-500 px-6 py-5 text-white">
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-sky-100">Selamat Datang</p>
+                <h1 class="mt-1 font-display text-lg sm:text-2xl font-extrabold leading-snug">
+                    Aplikasi Pemutakhiran Data Dapodik
+                </h1>
+                <p class="mt-0.5 text-xs sm:text-sm text-white/90 font-medium">
+                    SMP Diponegoro Sampang
+                </p>
+            </div>
+
+            <!-- Isi Catatan Pembuka -->
+            <div class="p-6 sm:p-7 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <div class="rounded-2xl border border-amber-200 bg-amber-50/80 p-4">
+                    <div class="flex items-center gap-2 font-bold text-amber-900 mb-2">
+                        <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Catatan Penting Sebelum Masuk ke Beranda:</span>
+                    </div>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-700">
+                        <li>
+                            <strong>Siapkan Nomor Induk Siswa (NIS):</strong> Gunakan <strong>4 digit NIS</strong> untuk membuka halaman biodata siswa di beranda.
+                        </li>
+                        <li>
+                            <strong>Gunakan Dokumen Resmi Terbaru:</strong> Siapkan <strong>Kartu Keluarga (KK)</strong>, <strong>Akta Kelahiran</strong>, serta <strong>KTP Orang Tua/Wali</strong> sebagai acuan pengisian.
+                        </li>
+                        <li>
+                            <strong>Aturan Penulisan Nama:</strong> Pastikan penulisan nama siswa, ayah, ibu, dan wali sesuai dokumen resmi <strong>tanpa gelar akademik maupun gelar sosial</strong> (seperti Alm., H., Hj., S.Pd., Drs., dll.).
+                        </li>
+                        <li>
+                            <strong>Pemutakhiran Data Periodik:</strong> Pemutakhiran data untuk <strong>data periodik</strong> seperti berat badan, tinggi badan, lingkar kepala, jarak dan waktu tempuh ke sekolah, serta jumlah saudara <strong>diharapkan rutin diisi setiap awal bulan</strong>.
+                        </li>
+                        <li>
+                            <strong>Konfirmasi &amp; Penyimpanan Data:</strong> Apabila data yang ditampilkan sudah sesuai, Bapak/Ibu atau Ananda cukup menekan tombol <strong>OK</strong>. Namun, apabila terdapat data yang perlu diperbarui, silakan pilih tombol <strong>Edit</strong> terlebih dahulu, lalu setelah selesai melakukan perubahan, tekan tombol <strong>OK</strong> agar data tersimpan dengan baik.
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <p class="text-[11px] sm:text-xs text-slate-500">
+                        Dengan menekan tombol di samping, Anda siap melanjutkan ke halaman beranda.
+                    </p>
+                    <button
+                        id="enterHomeBtn"
+                        type="button"
+                        class="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-700 via-sky-500 to-teal-500 hover:from-blue-800 hover:via-sky-600 hover:to-teal-600 active:scale-[0.98] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition cursor-pointer"
+                    >
+                        <span>Masuk ke Beranda</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 1: POSTER UTAMA & BERANDA PENCARIAN NIS                       -->
+    <!-- ===================================================================== -->
+    <main id="lookupPageView" class="hidden min-h-screen w-full bg-white flex items-center justify-center p-3 sm:p-5">
+        <div class="w-full max-w-5xl flex flex-col md:relative md:inline-flex md:items-center md:justify-center gap-3 md:gap-0">
+            <img
+                src="https://i.ibb.co.com/vxMvmsdW/dapodik-web.png"
+                alt="Poster Dapodik SMP Diponegoro Sampang"
+                class="block w-full md:w-auto max-w-full max-h-[56vh] sm:max-h-[62vh] md:max-h-[92vh] h-auto object-contain select-none rounded-2xl md:rounded-none shadow-sm md:shadow-none"
+                onerror="this.onerror=null; this.src='https://placehold.co/960x540/ffffff/1e3a8a?text=Dapodik+SMP+Diponegoro+Sampang';"
+            >
+
+            <!-- Overlay Judul Gradient & Form NIS (Stack di bawah gambar pada HP, overlay pada layar lebih besar) -->
+            <div class="w-full md:absolute md:inset-y-0 md:right-0 md:w-[60%] lg:w-[55%] flex flex-col justify-center items-center md:items-start md:pl-8 lg:pl-12 md:pr-8 lg:pr-12">
+                <div class="w-full max-w-md rounded-2xl bg-white/95 md:bg-white/90 backdrop-blur-md px-4 py-3.5 sm:px-5 sm:py-4 shadow-md border border-slate-200/80 md:border-white/95">
+                    <div class="flex items-start justify-between gap-2">
+                        <h1 class="font-display font-extrabold leading-tight tracking-tight text-base sm:text-xl md:text-2xl lg:text-3xl bg-gradient-to-r from-blue-800 via-sky-500 to-teal-500 bg-clip-text text-transparent">
+                            Dapodik SMP Diponegoro Sampang
+                        </h1>
+                        <button
+                            id="showWelcomeNoteBtn"
+                            type="button"
+                            title="Lihat Catatan Pembuka"
+                            class="shrink-0 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 px-2 py-1 text-[10px] sm:text-xs font-semibold text-amber-800 transition cursor-pointer"
+                        >
+                            Catatan
+                        </button>
+                    </div>
+
+                    <form id="nisForm" class="mt-2.5 sm:mt-4 w-full" novalidate>
+                        <label for="nisInput" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1">
+                            Masukkan Nomor Induk Siswa (4 Digit NIS)
+                        </label>
+                        <div class="flex items-stretch gap-2">
+                            <input
+                                id="nisInput"
+                                type="text"
+                                inputmode="numeric"
+                                maxlength="10"
+                                autocomplete="off"
+                                placeholder="Contoh: 1234"
+                                class="w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/25"
+                            >
+                            <button
+                                id="submitBtn"
+                                type="submit"
+                                class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-700 via-sky-500 to-teal-500 hover:from-blue-800 hover:to-teal-600 px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                            >
+                                <svg id="btnSpinner" class="hidden w-4 h-4 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                <span id="btnLabel">Cek</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Kotak Hasil Pencarian NIS -->
+                    <div id="resultBox" class="hidden mt-2.5 sm:mt-3 rounded-xl border px-3 py-2.5 text-xs sm:text-sm"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 2: PROFIL SISWA & 6 KARTU KATEGORI DAPODIK                    -->
+    <!-- ===================================================================== -->
+    <section id="studentPageView" class="hidden min-h-screen w-full bg-slate-50/70 pb-12">
+        <!-- Header Identitas Siswa -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 via-sky-500 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 id="headerStudentNama" class="font-display text-sm sm:text-lg font-extrabold text-slate-900 truncate">-</h2>
+                        <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
+                            <span class="inline-flex items-center gap-1 rounded-lg bg-slate-100 border border-slate-200/80 px-2.5 py-0.5 font-semibold text-slate-700">
+                                NIS: <strong id="headerStudentNis">-</strong>
+                            </span>
+                            <span class="inline-flex items-center gap-1 rounded-lg bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 font-semibold text-sky-700">
+                                Kelas: <strong id="headerStudentKelas">-</strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    id="backToSearchBtn"
+                    type="button"
+                    class="self-start sm:self-center inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs transition cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span>Ganti NIS</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Grid 6 Kartu Melayang -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+            <div class="mb-5">
+                <h3 class="font-display text-sm sm:text-base font-bold text-slate-800">Pilih Kategori Data Siswa</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Klik salah satu kartu di bawah ini untuk melihat atau memperbarui data ke sheet tujuan.</p>
+            </div>
+
+            <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- POP-UP MODAL RINCIAN DATA KARTU                                       -->
+    <!-- ===================================================================== -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+        <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-100 overflow-hidden">
+            <!-- Modal Header -->
+            <div id="modalHeaderBar" class="px-5 py-4 bg-gradient-to-r from-blue-700 via-sky-500 to-teal-500 text-white flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div id="modalIconWrap" class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0"></div>
+                    <div>
+                        <h3 id="modalTitle" class="font-display text-base sm:text-lg font-bold leading-tight">Detail Data</h3>
+                        <p id="modalSubtitle" class="text-[11px] text-white/85">Dapodik SMP Diponegoro Sampang</p>
+                    </div>
+                </div>
+                <button
+                    id="closeModalBtn"
+                    type="button"
+                    aria-label="Tutup pop-up"
+                    class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Boks Nama, NIS, Kelas + Timestamp + Daftar Field sesuai Kartu) -->
+            <div id="modalBody" class="p-5 max-h-[65vh] overflow-y-auto text-xs sm:text-sm"></div>
+
+            <!-- Status Simpan Pop-up -->
+            <div id="modalStatusMsg" class="hidden px-5 py-2 text-xs font-medium border-t border-slate-100"></div>
+
+            <!-- Modal Footer: Tombol Edit dan OK (saat mode edit hanya tombol OK yang tampil) -->
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5">
+                <button
+                    id="modalEditBtn"
+                    type="button"
+                    class="rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                >
+                    Edit
+                </button>
+                <button
+                    id="modalOkBtn"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white px-5 py-2 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                    <svg id="modalOkSpinner" class="hidden w-4 h-4 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span id="modalOkLabel">OK</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // MODUL 1: KONFIGURASI UTAMA & URL WEB APP
+        // =====================================================================
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwv57lBsB8J7TDWBrGAZJb7e5wQoCCfru1tIXC2vX3z4lObzqmBFqTtZ6RGk5UlvVA/exec";
+        const AUTO_NIS_LENGTH = 4;
+
+        let currentFoundStudent = null;
+        let activeModalCard = null;
+        let isModalEditing = false;
+        let activeRequestSeq = 0;
+        let lastQueriedNis = "";
+
+        const welcomeGateView = document.getElementById("welcomeGateView");
+        const enterHomeBtn = document.getElementById("enterHomeBtn");
+        const showWelcomeNoteBtn = document.getElementById("showWelcomeNoteBtn");
+        const lookupPageView = document.getElementById("lookupPageView");
+        const studentPageView = document.getElementById("studentPageView");
+        const nisForm = document.getElementById("nisForm");
+        const nisInput = document.getElementById("nisInput");
+        const submitBtn = document.getElementById("submitBtn");
+        const btnSpinner = document.getElementById("btnSpinner");
+        const btnLabel = document.getElementById("btnLabel");
+        const resultBox = document.getElementById("resultBox");
+        const headerStudentNama = document.getElementById("headerStudentNama");
+        const headerStudentNis = document.getElementById("headerStudentNis");
+        const headerStudentKelas = document.getElementById("headerStudentKelas");
+        const backToSearchBtn = document.getElementById("backToSearchBtn");
+        const cardsGrid = document.getElementById("cardsGrid");
+
+        const detailModal = document.getElementById("detailModal");
+        const modalHeaderBar = document.getElementById("modalHeaderBar");
+        const modalIconWrap = document.getElementById("modalIconWrap");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalSubtitle = document.getElementById("modalSubtitle");
+        const modalBody = document.getElementById("modalBody");
+        const modalStatusMsg = document.getElementById("modalStatusMsg");
+        const modalEditBtn = document.getElementById("modalEditBtn");
+        const modalOkBtn = document.getElementById("modalOkBtn");
+        const modalOkSpinner = document.getElementById("modalOkSpinner");
+        const modalOkLabel = document.getElementById("modalOkLabel");
+
+        // =====================================================================
+        // MODUL 2: DATA REFERENSI DROPDOWN & 6 KARTU KATEGORI DAPODIK
+        // =====================================================================
+        const JENJANG_PENDIDIKAN_OPTIONS = [
+            "Tidak Sekolah",
+            "PAUD / TK / RA",
+            "SD / MI",
+            "SMP / MTs",
+            "SMA / SMK / MA",
+            "D1 / D2 / D3",
+            "S1 / D4",
+            "S2",
+            "S3"
+        ];
+
+        const PEKERJAAN_OPTIONS = [
+            "Tidak Bekerja",
+            "Nelayan",
+            "Petani",
+            "Peternak",
+            "PNS / TNI / Polri",
+            "Karyawan Swasta",
+            "Pedagang Kecil",
+            "Pedagang Besar",
+            "Wiraswasta",
+            "Wirausaha",
+            "Buruh",
+            "Pensiunan",
+            "Sudah Meninggal",
+            "Lainnya"
+        ];
+
+        const PENGHASILAN_OPTIONS = [
+            "Kurang dari Rp 500.000",
+            "Rp 500.000 - Rp 999.999",
+            "Rp 1.000.000 - Rp 1.999.999",
+            "Rp 2.000.000 - Rp 4.999.999",
+            "Rp 5.000.000 - Rp 20.000.000",
+            "Lebih dari Rp 20.000.000",
+            "Tidak Berpenghasilan"
+        ];
+
+        const AGAMA_OPTIONS = [
+            "Islam",
+            "Kristen",
+            "Katholik",
+            "Hindu",
+            "Buddha",
+            "Konghucu",
+            "Kepercayaan Terhadap Tuhan YME"
+        ];
+
+        const TINGGAL_BERSAMA_OPTIONS = [
+            "Orang Tua",
+            "Wali",
+            "Kos",
+            "Asrama",
+            "Panti Asuhan",
+            "Lainnya"
+        ];
+
+        const TRANSPORTASI_OPTIONS = [
+            "Jalan Kaki",
+            "Sepeda",
+            "Sepeda Motor",
+            "Mobil Pribadi",
+            "Angkutan Umum / Bus",
+            "Antar Jemput Sekolah",
+            "Perahu / Sampan",
+            "Lainnya"
+        ];
+
+        const KEBUTUHAN_KHUSUS_OPTIONS = [
+            "Tidak Ada",
+            "Netra",
+            "Rungu",
+            "Grahita Ringan",
+            "Grahita Sedang",
+            "Daksa Ringan",
+            "Daksa Sedang",
+            "Laras",
+            "Wicara",
+            "Tunaganda",
+            "Hiperaktif",
+            "Cerdas Istimewa",
+            "Bakat Istimewa",
+            "Kesulitan Belajar",
+            "Narkoba",
+            "Indigo",
+            "Down Syndrome",
+            "Autis",
+            "Lainnya"
+        ];
+
+        const STUDENT_CARDS = [
+            {
+                id: "periodik",
+                title: "Daftar Periodik",
+                subtitle: "Tinggi badan, berat badan, lingkar kepala, jarak & waktu tempuh, jumlah saudara.",
+                sheetName: "periodik",
+                gradient: "from-blue-600 to-sky-500",
+                badgeBg: "bg-sky-50 text-sky-700 border-sky-200",
+                iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>',
+                fields: [
+                    { label: "Tinggi Badan (cm)", keys: ["tinggi badan", "tb", "tinggi"] },
+                    { label: "Berat Badan (kg)", keys: ["berat badan", "bb", "berat"] },
+                    { label: "Lingkar Kepala (cm)", keys: ["lingkar kepala", "lk"] },
+                    { label: "Jarak ke Sekolah (km)", keys: ["jarak ke sekolah", "jarak rumah ke sekolah", "jarak"] },
+                    { label: "Waktu Tempuh (menit)", keys: ["waktu tempuh", "waktu tempuh ke sekolah", "waktu"] },
+                    { label: "Jumlah Saudara Kandung", keys: ["jumlah saudara kandung", "jumlah saudara", "saudara"] }
+                ]
+            },
+            {
+                id: "pribadi",
+                title: "Data Pribadi",
+                subtitle: "NIK, No. KK, No. Akta, NISN, tempat & tanggal lahir, agama, alamat, kode pos, anak ke.",
+                sheetName: "pribadi",
+                gradient: "from-indigo-600 to-blue-500",
+                badgeBg: "bg-indigo-50 text-indigo-700 border-indigo-200",
+                iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>',
+                fields: [
+                    { label: "NISN", keys: ["nisn"] },
+                    { label: "NIK", keys: ["nik"] },
+                    { label: "No. KK", keys: ["no kk", "nomor kk", "kk", "no kartu keluarga", "nomor kartu keluarga"] },
+                    { label: "No. Registrasi Akta Lahir", keys: ["no registrasi akta lahir", "no akta lahir", "nomor registrasi akta lahir", "no akta", "registrasi akta lahir", "akta lahir"] },
+                    { label: "Jenis Kelamin", type: "select", options: ["Laki-laki", "Perempuan"], keys: ["jenis kelamin", "jk", "kelamin"] },
+                    { label: "Tempat Lahir", keys: ["tempat lahir", "tmp lahir"] },
+                    { label: "Tanggal Lahir", keys: ["tanggal lahir", "tgl lahir", "dob"] },
+                    { label: "Agama", type: "select", options: AGAMA_OPTIONS, keys: ["agama"] },
+                    { label: "Alamat Jalan", keys: ["alamat jalan", "alamat", "jalan"] },
+                    { label: "RT", keys: ["rt", "no rt"] },
+                    { label: "RW", keys: ["rw", "no rw"] },
+                    { label: "Dusun", keys: ["dusun"] },
+                    { label: "Desa / Kelurahan", keys: ["desa kelurahan", "desa", "kelurahan"] },
+                    { label: "Kecamatan", keys: ["kecamatan", "kec"] },
+                    { label: "Kode Pos", keys: ["kode pos", "kd pos", "pos"] },
+                    { label: "Jenis Tinggal", type: "select", options: TINGGAL_BERSAMA_OPTIONS, keys: ["jenis tinggal", "tinggal bersama", "tinggal"] },
+                    { label: "Alat Transportasi", type: "select", options: TRANSPORTASI_OPTIONS, keys: ["alat transportasi", "transportasi"] },
+                    { label: "Anak Ke", keys: ["anak ke", "anak ke berapa", "urutan anak"] },
+                    { label: "Kebutuhan Khusus", type: "select", options: KEBUTUHAN_KHUSUS_OPTIONS, keys: ["kebutuhan khusus", "berkebutuhan khusus", "abk", "kelainan"] }
+                ]
+            },
+            {
+                id: "ibu",
+                title: "Data Ibu Kandung",
+                subtitle: "Nama ibu kandung, status hidup/mati, NIK, tahun lahir, pendidikan, pekerjaan, penghasilan.",
+                sheetName: "ibu",
+                gradient: "from-rose-600 to-pink-500",
+                badgeBg: "bg-rose-50 text-rose-700 border-rose-200",
+                iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>',
+                fields: [
+                    { label: "Nama Ibu Kandung", keys: ["nama ibu kandung", "nama ibu", "ibu kandung"] },
+                    { label: "Status Ibu", type: "radio", options: ["Hidup", "Mati"], keys: ["status ibu", "hidup mati ibu", "status hidup ibu", "status"] },
+                    { label: "NIK Ibu", keys: ["nik ibu"] },
+                    { label: "Tahun Lahir Ibu", keys: ["tahun lahir ibu", "tahun lahir"] },
+                    { label: "Pendidikan Ibu", type: "select", options: JENJANG_PENDIDIKAN_OPTIONS, keys: ["pendidikan ibu", "jenjang pendidikan ibu", "pendidikan"] },
+                    { label: "Pekerjaan Ibu", type: "select", options: PEKERJAAN_OPTIONS, keys: ["pekerjaan ibu", "pekerjaan"] },
+                    { label: "Penghasilan Ibu", type: "select", options: PENGHASILAN_OPTIONS, keys: ["penghasilan ibu", "penghasilan"] },
+                    { label: "Berkebutuhan Khusus Ibu", type: "select", options: KEBUTUHAN_KHUSUS_OPTIONS, keys: ["berkebutuhan khusus ibu", "kebutuhan khusus ibu", "berkebutuhan khusus", "kebutuhan khusus"] }
+                ]
+            },
+            {
+                id: "ayah",
+                title: "Data Ayah Kandung",
+                subtitle: "Nama ayah kandung, status hidup/mati, NIK, tahun lahir, pendidikan, pekerjaan, penghasilan.",
+                sheetName: "ayah",
+                gradient: "from-teal-600 to-emerald-500",
+                badgeBg: "bg-teal-50 text-teal-700 border-teal-200",
+                iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+                fields: [
+                    { label: "Nama Ayah Kandung", keys: ["nama ayah kandung", "nama ayah", "ayah kandung"] },
+                    { label: "Status Ayah", type: "radio", options: ["Hidup", "Mati"], keys: ["status ayah", "hidup mati ayah", "status hidup ayah", "status"] },
+                    { label: "NIK Ayah", keys: ["nik ayah"] },
+                    { label: "Tahun Lahir Ayah", keys: ["tahun lahir ayah", "tahun lahir"] },
+                    { label: "Pendidikan Ayah", type: "select", options: JENJANG_PENDIDIKAN_OPTIONS, keys: ["pendidikan ayah", "jenjang pendidikan ayah", "pendidikan"] },
+                    { label: "Pekerjaan Ayah", type: "select", options: PEKERJAAN_OPTIONS, keys: ["pekerjaan ayah", "pekerjaan"] },
+                    { label: "Penghasilan Ayah", type: "select", options: PENGHASILAN_OPTIONS, keys: ["penghasilan ayah", "penghasilan"] },
+                    { label: "Berkebutuhan Khusus Ayah", type: "select", options: KEBUTUHAN_KHUSUS_OPTIONS, keys: ["berkebutuhan khusus ayah", "kebutuhan khusus ayah", "berkebutuhan khusus", "kebutuhan khusus"] }
+                ]
+            },
+            {
+                id: "wali",
+                title: "Data Wali",
+                subtitle: "Nama wali, status hidup/mati, NIK, tahun lahir, pendidikan, pekerjaan, penghasilan.",
+                sheetName: "wali",
+                gradient: "from-amber-600 to-orange-500",
+                badgeBg: "bg-amber-50 text-amber-700 border-amber-200",
+                iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>',
+                fields: [
+                    { label: "Nama Wali", keys: ["nama wali", "wali"] },
+                    { label: "Status Wali", type: "radio", options: ["Hidup", "Mati"], keys: ["status wali", "hidup mati wali", "status hidup wali", "status"] },
+                    { label: "NIK Wali", keys: ["nik wali"] },
+                    { label: "Tahun Lahir Wali", keys: ["tahun lahir wali", "tahun lahir"] },
+                    { label: "Pendidikan Wali", type: "select", options: JENJANG_PENDIDIKAN_OPTIONS, keys: ["pendidikan wali", "jenjang pendidikan wali", "pendidikan"] },
+                    { label: "Pekerjaan Wali", type: "select", options: PEKERJAAN_OPTIONS, keys: ["pekerjaan wali", "pekerjaan"] },
+                    { label: "Penghasilan Wali", type: "select", options: PENGHASILAN_OPTIONS, keys: ["penghasilan wali", "penghasilan"] }
+                ]
+            },
+            {
+                id: "kontak",
+                title: "Kontak",
+                subtitle: "Nomor HP / WhatsApp siswa, no. telp (telepon), dan alamat email aktif.",
+                sheetName: "kontak",
+                gradient: "from-cyan-600 to-sky-500",
+                badgeBg: "bg-cyan-50 text-cyan-700 border-cyan-200",
+                iconSvg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>',
+                fields: [
+                    { label: "No. HP Siswa", keys: ["no hp siswa", "hp siswa", "nomor hp siswa", "no telp siswa", "no telepon siswa", "telepon siswa", "no wa siswa", "wa siswa", "hp"] },
+                    { label: "No. Telp", keys: ["telepon", "no telp", "no telepon", "nomor telepon", "nomor telp", "telp", "no hp orang tua wali", "no hp orang tua", "no hp wali", "hp orang tua", "hp wali", "nomor hp orang tua", "nomor hp wali", "no telp orang tua", "no telepon orang tua", "telepon orang tua", "no hp", "nomor hp", "no wa", "whatsapp"] },
+                    { label: "Email", keys: ["email", "e mail", "e mail siswa", "alamat email", "email siswa", "surel"] }
+                ]
+            }
+        ];
+
+        // =====================================================================
+        // MODUL 3: UTILITAS TEKS, STATUS TOMBOL & NORMALISASI DATA SISWA
+        // =====================================================================
+        function escapeHtml(str) {
+            return String(str === null || str === undefined ? "" : str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function normalizeKey(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, " ")
+                .trim();
+        }
+
+        function updateActionButtonLabel(modeOrText) {
+            if (!btnLabel) return;
+            if (modeOrText === "next") {
+                btnLabel.textContent = "Lanjut";
+            } else {
+                btnLabel.textContent = modeOrText || "Cek";
+            }
+        }
+
+        function setLoadingState(isLoading, labelText) {
+            if (submitBtn) submitBtn.disabled = Boolean(isLoading);
+            if (btnSpinner) {
+                if (isLoading) btnSpinner.classList.remove("hidden");
+                else btnSpinner.classList.add("hidden");
+            }
+            if (btnLabel && labelText) {
+                btnLabel.textContent = labelText === "next" ? "Lanjut" : labelText;
+            }
+        }
+
+        function setModalSavingState(isSaving) {
+            if (modalOkBtn) modalOkBtn.disabled = Boolean(isSaving);
+            if (modalEditBtn) modalEditBtn.disabled = Boolean(isSaving);
+            if (modalOkSpinner) {
+                if (isSaving) modalOkSpinner.classList.remove("hidden");
+                else modalOkSpinner.classList.add("hidden");
+            }
+            if (modalOkLabel) {
+                modalOkLabel.textContent = isSaving ? "Menyimpan..." : "OK";
+            }
+        }
+
+        function showModalStatus(message, tone) {
+            if (!modalStatusMsg) return;
+            modalStatusMsg.classList.remove("hidden", "text-sky-700", "bg-sky-50/70", "text-rose-700", "bg-rose-50/70", "text-emerald-700", "bg-emerald-50/70");
+            if (!message) {
+                modalStatusMsg.classList.add("hidden");
+                modalStatusMsg.textContent = "";
+                return;
+            }
+            if (tone === "error") {
+                modalStatusMsg.classList.add("text-rose-700", "bg-rose-50/70");
+            } else if (tone === "success") {
+                modalStatusMsg.classList.add("text-emerald-700", "bg-emerald-50/70");
+            } else {
+                modalStatusMsg.classList.add("text-sky-700", "bg-sky-50/70");
+            }
+            modalStatusMsg.textContent = message;
+        }
+
+        function extractStudentRecord(rawResp) {
+            if (!rawResp || typeof rawResp !== "object") return null;
+            const record = (rawResp.data && typeof rawResp.data === "object")
+                ? rawResp.data
+                : (rawResp.student && typeof rawResp.student === "object")
+                    ? rawResp.student
+                    : (rawResp.NIS || rawResp.nis || rawResp.Nama || rawResp.nama)
+                        ? rawResp
+                        : null;
+            if (!record) return null;
+
+            const details = Object.assign({}, (record.details && typeof record.details === "object") ? record.details : {});
+            const recKeys = Object.keys(record);
+            for (let i = 0; i < recKeys.length; i++) {
+                const k = recKeys[i];
+                if (k !== "details" && k !== "status" && k !== "message" && typeof record[k] !== "object") {
+                    if (!(k in details)) {
+                        details[k] = record[k];
+                    }
+                }
+            }
+
+            const nis = String(record.NIS || record.nis || details.NIS || details.nis || "").trim();
+            const nama = String(record.Nama || record.nama || record["Nama Lengkap"] || details.Nama || details["Nama Lengkap"] || "").trim();
+            const kelas = String(record.Kelas || record.kelas || record.Rombel || details.Kelas || details.kelas || details.Rombel || "").trim();
+            const cardTimestamps = (record.cardTimestamps && typeof record.cardTimestamps === "object")
+                ? Object.assign({}, record.cardTimestamps)
+                : {};
+
+            if (!nis && !nama && !kelas) return null;
+
+            return {
+                nis: nis,
+                nama: nama,
+                kelas: kelas,
+                details: details,
+                cardTimestamps: cardTimestamps
+            };
+        }
+
+        // =====================================================================
+        // MODUL 4: PEMETAAN NILAI FIELD & KOLOM TIMESTAMP
+        // =====================================================================
+        function getCardLastTimestamp(student, card) {
+            if (!student || !card || !card.sheetName) return "";
+            if (student.cardTimestamps && student.cardTimestamps[card.sheetName]) {
+                return String(student.cardTimestamps[card.sheetName]).trim();
+            }
+            return "";
+        }
+
+        function findSpreadsheetColumnKey(detailsObj, candidateKeys, fallbackLabel) {
+            const details = detailsObj || {};
+            const existingKeys = Object.keys(details);
+            const candidates = Array.isArray(candidateKeys) ? candidateKeys.slice() : [];
+            if (fallbackLabel) {
+                candidates.push(fallbackLabel);
+            }
+
+            for (let c = 0; c < candidates.length; c++) {
+                const candNorm = normalizeKey(candidates[c]);
+                if (!candNorm) continue;
+                for (let e = 0; e < existingKeys.length; e++) {
+                    const exKey = existingKeys[e];
+                    if (normalizeKey(exKey) === candNorm) {
+                        return exKey;
+                    }
+                }
+            }
+
+            for (let c = 0; c < candidates.length; c++) {
+                const candNorm = normalizeKey(candidates[c]);
+                if (!candNorm || candNorm.length < 2) continue;
+                for (let e = 0; e < existingKeys.length; e++) {
+                    const exKey = existingKeys[e];
+                    const exNorm = normalizeKey(exKey);
+                    if (exNorm && (exNorm.indexOf(candNorm) !== -1 || candNorm.indexOf(exNorm) !== -1)) {
+                        return exKey;
+                    }
+                }
+            }
+
+            return fallbackLabel || (candidates[0] || "");
+        }
+
+        function resolveFieldValue(student, field) {
+            if (!student || !field) return "-";
+            const details = student.details || {};
+            const matchedKey = findSpreadsheetColumnKey(details, field.keys, field.label);
+            if (matchedKey && Object.prototype.hasOwnProperty.call(details, matchedKey)) {
+                const rawVal = details[matchedKey];
+                if (rawVal !== undefined && rawVal !== null && String(rawVal).trim() !== "") {
+                    return String(rawVal).trim();
+                }
+            }
+            return "-";
+        }
+
+        // =====================================================================
+        // MODUL 5: KONEKSI & SINKRONISASI GOOGLE APPS SCRIPT (POST + FETCH + JSONP)
+        // =====================================================================
+        function fetchViaJson(url, timeoutMs) {
+            const effectiveTimeout = timeoutMs || 35000;
+            const sep = url.indexOf("?") === -1 ? "?" : "&";
+            const targetUrl = url + sep + "_ts=" + Date.now();
+            const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const timer = controller
+                ? setTimeout(function () { controller.abort(); }, effectiveTimeout)
+                : null;
+
+            return fetch(targetUrl, {
+                method: "GET",
+                mode: "cors",
+                credentials: "omit",
+                redirect: "follow",
+                signal: controller ? controller.signal : undefined
+            })
+                .then(function (response) {
+                    if (timer) clearTimeout(timer);
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+                    return response.text();
+                })
+                .then(function (rawText) {
+                    const trimmed = String(rawText || "").trim();
+                    if (!trimmed) {
+                        throw new Error("Respons kosong dari server.");
+                    }
+                    if (trimmed.charAt(0) === "<") {
+                        throw new Error("Web App mengembalikan halaman login HTML. Pastikan akses Web App disetel ke 'Anyone' (Siapa saja).");
+                    }
+                    return JSON.parse(trimmed);
+                })
+                .catch(function (err) {
+                    if (timer) clearTimeout(timer);
+                    throw err;
+                });
+        }
+
+        function postUpdateViaFetch(payloadParams, timeoutMs) {
+            const effectiveTimeout = timeoutMs || 40000;
+            const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const timer = controller
+                ? setTimeout(function () { controller.abort(); }, effectiveTimeout)
+                : null;
+
+            const formBody = new URLSearchParams();
+            formBody.append("action", "update");
+            formBody.append("nis", String(payloadParams.nis || ""));
+            formBody.append("cardId", String(payloadParams.cardId || ""));
+            formBody.append("card", String(payloadParams.card || ""));
+            formBody.append("updates", String(payloadParams.updates || "{}"));
+            formBody.append("_ts", String(Date.now()));
+
+            return fetch(GAS_WEB_APP_URL, {
+                method: "POST",
+                mode: "cors",
+                credentials: "omit",
+                redirect: "follow",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                },
+                body: formBody.toString(),
+                signal: controller ? controller.signal : undefined
+            })
+                .then(function (response) {
+                    if (timer) clearTimeout(timer);
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+                    return response.text();
+                })
+                .then(function (rawText) {
+                    const trimmed = String(rawText || "").trim();
+                    if (!trimmed) {
+                        throw new Error("Respons kosong dari server.");
+                    }
+                    if (trimmed.charAt(0) === "<") {
+                        throw new Error("Web App mengembalikan halaman login HTML. Pastikan akses Web App disetel ke 'Anyone' (Siapa saja).");
+                    }
+                    return JSON.parse(trimmed);
+                })
+                .catch(function (err) {
+                    if (timer) clearTimeout(timer);
+                    throw err;
+                });
+        }
+
+        function fetchViaJsonp(url, timeoutMs) {
+            const effectiveTimeout = timeoutMs || 35000;
+            return new Promise(function (resolve, reject) {
+                const callbackName = "dapodikJsonpCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+                const script = document.createElement("script");
+                let settled = false;
+
+                function cleanup() {
+                    if (window[callbackName]) {
+                        try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+                    }
+                    if (script && script.parentNode) {
+                        script.parentNode.removeChild(script);
+                    }
+                }
+
+                const timer = setTimeout(function () {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error("Permintaan ke server melebihi batas waktu (timeout). Silakan coba tekan tombol Cek / OK sekali lagi."));
+                }, effectiveTimeout);
+
+                window[callbackName] = function (data) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    resolve(data);
+                };
+
+                script.onerror = function () {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    reject(new Error("Gagal memuat data dari Google Apps Script. Pastikan koneksi internet aktif dan izin deploy Web App diatur ke 'Anyone' (Siapa saja)."));
+                };
+
+                const sep = url.indexOf("?") === -1 ? "?" : "&";
+                script.src = url + sep + "callback=" + encodeURIComponent(callbackName) + "&_ts=" + Date.now();
+                document.body.appendChild(script);
+            });
+        }
+
+        async function requestGasEndpoint(url, timeoutMs) {
+            try {
+                return await fetchViaJson(url, timeoutMs);
+            } catch (fetchErr) {
+                if (fetchErr && fetchErr.message && fetchErr.message.indexOf("Anyone") !== -1) {
+                    throw fetchErr;
+                }
+                return await fetchViaJsonp(url, timeoutMs);
+            }
+        }
+
+        async function queryStudentFromGas(nisValue) {
+            const endpoint = GAS_WEB_APP_URL + "?nis=" + encodeURIComponent(nisValue);
+            const rawResponse = await requestGasEndpoint(endpoint, 35000);
+            if (rawResponse && rawResponse.status === "error") {
+                throw new Error(rawResponse.message || "Terjadi kesalahan pada Google Apps Script.");
+            }
+            return extractStudentRecord(rawResponse);
+        }
+
+        async function saveCardDataToSpreadsheet(student, card, editedValuesMap) {
+            const payloadObj = {};
+            const keys = Object.keys(editedValuesMap || {});
+            for (let i = 0; i < keys.length; i++) {
+                const k = keys[i];
+                payloadObj[k] = editedValuesMap[k];
+            }
+            payloadObj["Nama"] = student.nama;
+            payloadObj["NIS"] = student.nis;
+            payloadObj["Kelas"] = student.kelas;
+
+            const serializedUpdates = JSON.stringify(payloadObj);
+            const postParams = {
+                nis: student.nis,
+                cardId: card.id,
+                card: card.title,
+                updates: serializedUpdates
+            };
+
+            let response = null;
+            try {
+                response = await postUpdateViaFetch(postParams, 40000);
+            } catch (postErr) {
+                if (postErr && postErr.message && postErr.message.indexOf("Anyone") !== -1) {
+                    throw postErr;
+                }
+                const fallbackEndpoint =
+                    GAS_WEB_APP_URL +
+                    "?action=update" +
+                    "&nis=" + encodeURIComponent(student.nis) +
+                    "&cardId=" + encodeURIComponent(card.id) +
+                    "&card=" + encodeURIComponent(card.title) +
+                    "&updates=" + encodeURIComponent(serializedUpdates);
+                response = await requestGasEndpoint(fallbackEndpoint, 40000);
+            }
+
+            if (!response || response.status === "error") {
+                throw new Error((response && response.message) || "Gagal menyimpan data ke spreadsheet.");
+            }
+            return response;
+        }
+
+        // =====================================================================
+        // MODUL 6: RENDER HALAMAN DATA SISWA & POP-UP MODAL (VIEW / EDIT / OK)
+        // =====================================================================
+        function renderStudentCards(student) {
+            cardsGrid.innerHTML = "";
+
+            STUDENT_CARDS.forEach(function (card) {
+                const lastTs = getCardLastTimestamp(student, card);
+                const tsBadgeHtml = lastTs
+                    ? '<div class="mt-3 rounded-lg bg-slate-50 border border-slate-200/80 px-2.5 py-1.5 text-[11px] text-slate-600 flex items-center justify-between gap-2">' +
+                        '<span class="font-medium text-slate-500">Timestamp:</span>' +
+                        '<span class="font-semibold text-slate-800 truncate">' + escapeHtml(lastTs) + '</span>' +
+                      '</div>'
+                    : '<div class="mt-3 rounded-lg bg-amber-50/70 border border-amber-200/70 px-2.5 py-1.5 text-[11px] text-amber-700">' +
+                        '<span>Belum ada update data ' + escapeHtml(card.sheetName) + '</span>' +
+                      '</div>';
+
+                const cardEl = document.createElement("article");
+                cardEl.className = "group rounded-2xl bg-white p-5 shadow-md hover:shadow-xl border border-slate-100 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between cursor-pointer";
+                cardEl.innerHTML =
+                    '<div>' +
+                        '<div class="flex items-start justify-between gap-3">' +
+                            '<div class="w-11 h-11 rounded-xl bg-gradient-to-br ' + card.gradient + ' text-white flex items-center justify-center shadow-sm shrink-0">' +
+                                card.iconSvg +
+                            '</div>' +
+                            '<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full border ' + card.badgeBg + '">' +
+                                escapeHtml(card.sheetName) +
+                            '</span>' +
+                        '</div>' +
+                        '<h4 class="mt-4 font-display text-base font-bold text-slate-900 group-hover:text-sky-700 transition-colors">' +
+                            escapeHtml(card.title) +
+                        '</h4>' +
+                        '<p class="mt-1 text-xs text-slate-500 leading-relaxed">' +
+                            escapeHtml(card.subtitle) +
+                        '</p>' +
+                        tsBadgeHtml +
+                    '</div>';
+
+                cardEl.addEventListener("click", function () {
+                    openCardDetailModal(card, false);
+                });
+
+                cardsGrid.appendChild(cardEl);
+            });
+        }
+
+        function renderModalBodyContent() {
+            if (!currentFoundStudent || !activeModalCard) return;
+
+            const lastTs = getCardLastTimestamp(currentFoundStudent, activeModalCard);
+            const tsText = lastTs ? lastTs : "-";
+
+            const identityBoxHtml =
+                '<div class="mb-4 rounded-xl border border-sky-200/90 bg-gradient-to-r from-sky-50/90 via-blue-50/60 to-teal-50/70 p-3.5 shadow-2xs">' +
+                    '<div class="flex items-center justify-between gap-2 mb-2">' +
+                        '<span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">' + escapeHtml(activeModalCard.title) + '</span>' +
+                        '<span class="text-[11px] font-semibold text-slate-600 bg-white/90 border border-slate-200/80 rounded-md px-2 py-0.5">' +
+                            'Timestamp: ' + escapeHtml(tsText) +
+                        '</span>' +
+                    '</div>' +
+                    '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">' +
+                        '<div class="rounded-lg bg-white/95 border border-sky-100 px-3 py-2">' +
+                            '<div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Nama</div>' +
+                            '<div class="mt-0.5 font-bold text-slate-900 break-words">' + escapeHtml(currentFoundStudent.nama || "-") + '</div>' +
+                        '</div>' +
+                        '<div class="rounded-lg bg-white/95 border border-sky-100 px-3 py-2">' +
+                            '<div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">NIS</div>' +
+                            '<div class="mt-0.5 font-bold text-slate-900">' + escapeHtml(currentFoundStudent.nis || "-") + '</div>' +
+                        '</div>' +
+                        '<div class="rounded-lg bg-white/95 border border-sky-100 px-3 py-2">' +
+                            '<div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Kelas</div>' +
+                            '<div class="mt-0.5 font-bold text-sky-700">' + escapeHtml(currentFoundStudent.kelas || "-") + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+
+            const rowsHtml = activeModalCard.fields.map(function (field, idx) {
+                const val = resolveFieldValue(currentFoundStudent, field);
+                const colKey = findSpreadsheetColumnKey(
+                    currentFoundStudent.details,
+                    field.keys,
+                    field.label
+                );
+
+                if (isModalEditing) {
+                    if (field.type === "radio") {
+                        const opts = field.options && field.options.length ? field.options : ["Hidup", "Mati"];
+                        const currentLower = String(val || "").trim().toLowerCase();
+                        const radioInputsHtml = opts.map(function (optLabel, optIdx) {
+                            const isChecked = currentLower === String(optLabel).trim().toLowerCase();
+                            const radioId = "editRadio_" + idx + "_" + optIdx;
+                            return (
+                                '<label for="' + radioId + '" class="inline-flex items-center gap-1.5 rounded-lg border ' +
+                                    (isChecked ? 'border-sky-400 bg-sky-50 text-sky-900 font-semibold' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50') +
+                                    ' px-3 py-1.5 text-xs cursor-pointer transition">' +
+                                    '<input id="' + radioId + '" type="radio" name="editRadioGroup_' + idx + '" data-col-key="' + escapeHtml(colKey) + '" value="' + escapeHtml(optLabel) + '"' + (isChecked ? ' checked' : '') + ' class="h-3.5 w-3.5 text-sky-600 focus:ring-sky-500 cursor-pointer">' +
+                                    '<span>' + escapeHtml(optLabel) + '</span>' +
+                                '</label>'
+                            );
+                        }).join("");
+
+                        return (
+                            '<div class="py-2.5 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">' +
+                                '<span class="text-slate-600 font-medium shrink-0">' + escapeHtml(field.label) + '</span>' +
+                                '<div class="flex flex-wrap items-center gap-2">' + radioInputsHtml + '</div>' +
+                            '</div>'
+                        );
+                    }
+
+                    if (field.type === "select") {
+                        const opts = Array.isArray(field.options) ? field.options : [];
+                        const currentVal = val === "-" ? "" : String(val || "").trim();
+                        const currentNorm = normalizeKey(currentVal.replace(/^\d+\)\s*/, ""));
+                        let matchedOption = false;
+
+                        const optionsHtml = opts.map(function (optLabel) {
+                            const optStr = String(optLabel).trim();
+                            const optNorm = normalizeKey(optStr);
+                            const isSelected = Boolean(currentNorm && currentNorm === optNorm);
+                            if (isSelected) matchedOption = true;
+                            return '<option value="' + escapeHtml(optStr) + '"' + (isSelected ? ' selected' : '') + '>' + escapeHtml(optStr) + '</option>';
+                        }).join("");
+
+                        const customExistingOptionHtml = (currentVal && !matchedOption)
+                            ? '<option value="' + escapeHtml(currentVal) + '" selected>' + escapeHtml(currentVal) + '</option>'
+                            : '';
+
+                        return (
+                            '<div class="py-2.5 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">' +
+                                '<label for="editField_' + idx + '" class="text-slate-600 font-medium shrink-0">' + escapeHtml(field.label) + '</label>' +
+                                '<select ' +
+                                    'id="editField_' + idx + '" ' +
+                                    'data-col-key="' + escapeHtml(colKey) + '" ' +
+                                    'class="w-full sm:w-64 rounded-lg border border-sky-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/25 cursor-pointer"' +
+                                '>' +
+                                    '<option value="">-- Pilih ' + escapeHtml(field.label) + ' --</option>' +
+                                    customExistingOptionHtml +
+                                    optionsHtml +
+                                '</select>' +
+                            '</div>'
+                        );
+                    }
+
+                    const inputVal = val === "-" ? "" : val;
+                    return (
+                        '<div class="py-2.5 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">' +
+                            '<label for="editField_' + idx + '" class="text-slate-600 font-medium shrink-0">' + escapeHtml(field.label) + '</label>' +
+                            '<input ' +
+                                'id="editField_' + idx + '" ' +
+                                'type="text" ' +
+                                'data-col-key="' + escapeHtml(colKey) + '" ' +
+                                'value="' + escapeHtml(inputVal) + '" ' +
+                                'class="w-full sm:w-64 rounded-lg border border-sky-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/25"' +
+                            '>' +
+                        '</div>'
+                    );
+                }
+
+                if (field.type === "radio") {
+                    const opts = field.options && field.options.length ? field.options : ["Hidup", "Mati"];
+                    const currentLower = String(val || "").trim().toLowerCase();
+                    const viewRadiosHtml = opts.map(function (optLabel) {
+                        const isChecked = currentLower === String(optLabel).trim().toLowerCase();
+                        return (
+                            '<span class="inline-flex items-center gap-1.5 rounded-lg border ' +
+                                (isChecked ? 'border-sky-300 bg-sky-50 text-sky-900 font-semibold' : 'border-slate-200 bg-slate-50/70 text-slate-500') +
+                                ' px-2.5 py-1 text-xs">' +
+                                '<input type="radio" disabled ' + (isChecked ? 'checked' : '') + ' class="h-3.5 w-3.5 text-sky-600 border-slate-300">' +
+                                '<span>' + escapeHtml(optLabel) + '</span>' +
+                            '</span>'
+                        );
+                    }).join("");
+
+                    return (
+                        '<div class="py-2.5 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">' +
+                            '<span class="text-slate-500 font-medium">' + escapeHtml(field.label) + '</span>' +
+                            '<div class="flex flex-wrap items-center gap-2">' + viewRadiosHtml + '</div>' +
+                        '</div>'
+                    );
+                }
+
+                return (
+                    '<div class="py-2.5 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">' +
+                        '<span class="text-slate-500 font-medium">' + escapeHtml(field.label) + '</span>' +
+                        '<span class="font-semibold text-slate-900 sm:text-right break-words">' + escapeHtml(val) + '</span>' +
+                    '</div>'
+                );
+            }).join("");
+
+            modalBody.innerHTML = identityBoxHtml + '<div>' + rowsHtml + '</div>';
+
+            if (isModalEditing) {
+                modalEditBtn.classList.add("hidden");
+            } else {
+                modalEditBtn.classList.remove("hidden");
+            }
+        }
+
+        function openCardDetailModal(card, startInEditMode) {
+            if (!currentFoundStudent || !card) return;
+            activeModalCard = card;
+            isModalEditing = Boolean(startInEditMode);
+
+            modalHeaderBar.className = "px-5 py-4 bg-gradient-to-r " + card.gradient + " text-white flex items-center justify-between gap-3";
+            modalIconWrap.innerHTML = card.iconSvg;
+            modalTitle.textContent = card.title;
+            modalSubtitle.textContent = "Sheet: " + card.sheetName + " \u2022 " + (currentFoundStudent.nama || "-");
+            showModalStatus("", "");
+            setModalSavingState(false);
+
+            renderModalBodyContent();
+            detailModal.classList.remove("hidden");
+        }
+
+        function closeCardDetailModal() {
+            detailModal.classList.add("hidden");
+            activeModalCard = null;
+            isModalEditing = false;
+            showModalStatus("", "");
+            setModalSavingState(false);
+        }
+
+        function collectEditedValuesFromModal() {
+            const result = {};
+            const textAndSelectFields = modalBody.querySelectorAll("input[type='text'][data-col-key], select[data-col-key]");
+            textAndSelectFields.forEach(function (el) {
+                const colKey = el.getAttribute("data-col-key");
+                if (colKey) {
+                    result[colKey] = el.value.trim();
+                }
+            });
+
+            const checkedRadios = modalBody.querySelectorAll("input[type='radio'][data-col-key]:checked");
+            checkedRadios.forEach(function (radio) {
+                const colKey = radio.getAttribute("data-col-key");
+                if (colKey) {
+                    result[colKey] = radio.value.trim();
+                }
+            });
+            return result;
+        }
+
+        function collectAllCardValuesFromModal(student, card) {
+            if (isModalEditing) {
+                return collectEditedValuesFromModal();
+            }
+
+            const result = {};
+            if (!student || !card || !Array.isArray(card.fields)) {
+                return result;
+            }
+
+            card.fields.forEach(function (field) {
+                const colKey = findSpreadsheetColumnKey(
+                    student.details || {},
+                    field.keys,
+                    field.label
+                );
+                if (!colKey) return;
+
+                const resolvedVal = resolveFieldValue(student, field);
+                result[colKey] = resolvedVal === "-" ? "" : String(resolvedVal).trim();
+            });
+
+            return result;
+        }
+
+        function openStudentDataPage(student) {
+            if (!student) return;
+            currentFoundStudent = student;
+
+            headerStudentNama.textContent = student.nama || "-";
+            headerStudentNis.textContent = student.nis || "-";
+            headerStudentKelas.textContent = student.kelas || "-";
+
+            renderStudentCards(student);
+
+            lookupPageView.classList.add("hidden");
+            studentPageView.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function backToLookupPage() {
+            closeCardDetailModal();
+            studentPageView.classList.add("hidden");
+            lookupPageView.classList.remove("hidden");
+            nisInput.focus();
+        }
+
+        // =====================================================================
+        // MODUL 7: PENCARIAN NIS & EVENT LISTENER UTAMA
+        // =====================================================================
+        function renderResult(type, payload) {
+            resultBox.classList.remove(
+                "hidden",
+                "bg-emerald-50/95", "border-emerald-200", "text-emerald-900",
+                "bg-amber-50/95", "border-amber-200", "text-amber-900",
+                "bg-rose-50/95", "border-rose-200", "text-rose-900"
+            );
+
+            if (type === "found") {
+                currentFoundStudent = payload;
+                resultBox.classList.add("bg-emerald-50/95", "border-emerald-200", "text-emerald-900");
+                resultBox.innerHTML =
+                    '<div class="space-y-0.5">' +
+                        '<div><span class="font-semibold text-emerald-800">Nama:</span> <span class="font-bold">' + escapeHtml(payload.nama || "-") + '</span></div>' +
+                        '<div><span class="font-semibold text-emerald-800">Kelas:</span> <span class="font-bold">' + escapeHtml(payload.kelas || "-") + '</span></div>' +
+                    '</div>';
+                updateActionButtonLabel("next");
+                return;
+            }
+
+            currentFoundStudent = null;
+            updateActionButtonLabel("Cek");
+
+            if (type === "not_found") {
+                resultBox.classList.add("bg-amber-50/95", "border-amber-200", "text-amber-900");
+                resultBox.innerHTML = '<span class="font-medium">Data tidak ditemukan</span>';
+                return;
+            }
+
+            resultBox.classList.add("bg-rose-50/95", "border-rose-200", "text-rose-900");
+            resultBox.innerHTML = '<span class="font-medium">' + escapeHtml(payload || "Terjadi kesalahan saat mengambil data.") + '</span>';
+        }
+
+        async function performNisLookup(nisValue, options) {
+            const opts = options || {};
+            const cleaned = String(nisValue || "").replace(/\s+/g, "").trim();
+
+            if (!cleaned) {
+                currentFoundStudent = null;
+                updateActionButtonLabel("Cek");
+                renderResult("error", "Silakan masukkan NIS terlebih dahulu.");
+                nisInput.focus();
+                return;
+            }
+
+            if (opts.skipIfSame && cleaned === lastQueriedNis && !resultBox.classList.contains("hidden")) {
+                return;
+            }
+
+            const seq = ++activeRequestSeq;
+            lastQueriedNis = cleaned;
+            currentFoundStudent = null;
+            updateActionButtonLabel("Cek");
+            setLoadingState(true, "Mencari...");
+
+            try {
+                const student = await queryStudentFromGas(cleaned);
+                if (seq !== activeRequestSeq) return;
+
+                if (student && (student.nama || student.kelas || student.nis)) {
+                    renderResult("found", student);
+                } else {
+                    renderResult("not_found");
+                }
+            } catch (err) {
+                if (seq !== activeRequestSeq) return;
+                renderResult("error", (err && err.message) ? err.message : "Gagal terhubung ke server.");
+            } finally {
+                if (seq === activeRequestSeq) {
+                    setLoadingState(false, currentFoundStudent ? "next" : "Cek");
+                }
+            }
+        }
+
+        nisInput.addEventListener("input", function () {
+            const digitsOnly = nisInput.value.replace(/\D+/g, "");
+            if (nisInput.value !== digitsOnly) {
+                nisInput.value = digitsOnly;
+            }
+
+            if (currentFoundStudent) {
+                currentFoundStudent = null;
+                updateActionButtonLabel("Cek");
+            }
+
+            if (digitsOnly.length === AUTO_NIS_LENGTH) {
+                performNisLookup(digitsOnly, { skipIfSame: true });
+            } else if (digitsOnly.length < AUTO_NIS_LENGTH) {
+                lastQueriedNis = "";
+                resultBox.classList.add("hidden");
+            }
+        });
+
+        nisForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const currentNis = nisInput.value.replace(/\s+/g, "").trim();
+
+            if (currentFoundStudent && currentFoundStudent.nama && currentFoundStudent.kelas) {
+                openStudentDataPage(currentFoundStudent);
+                return;
+            }
+
+            performNisLookup(currentNis, { skipIfSame: false });
+        });
+
+        backToSearchBtn.addEventListener("click", function () {
+            backToLookupPage();
+        });
+
+        modalEditBtn.addEventListener("click", function () {
+            if (!currentFoundStudent || !activeModalCard) return;
+            isModalEditing = true;
+            showModalStatus("Mode edit aktif. Klik OK untuk menyimpan ke spreadsheet.", "info");
+            renderModalBodyContent();
+        });
+
+        modalOkBtn.addEventListener("click", async function () {
+            if (!currentFoundStudent || !activeModalCard) {
+                closeCardDetailModal();
+                return;
+            }
+
+            const cardRef = activeModalCard;
+            const valuesToSave = collectAllCardValuesFromModal(currentFoundStudent, cardRef);
+
+            setModalSavingState(true);
+            showModalStatus("Mengirim data ke sheet " + cardRef.sheetName + "...", "info");
+
+            try {
+                const resp = await saveCardDataToSpreadsheet(currentFoundStudent, cardRef, valuesToSave);
+                let updatedStudent = extractStudentRecord(resp);
+
+                if (updatedStudent) {
+                    updatedStudent.details = Object.assign({}, updatedStudent.details || {}, valuesToSave);
+                } else {
+                    updatedStudent = Object.assign({}, currentFoundStudent, {
+                        details: Object.assign({}, currentFoundStudent.details || {}, valuesToSave),
+                        cardTimestamps: Object.assign({}, currentFoundStudent.cardTimestamps || {})
+                    });
+                }
+
+                if (resp && resp.timestamp) {
+                    updatedStudent.cardTimestamps = Object.assign({}, updatedStudent.cardTimestamps || {});
+                    updatedStudent.cardTimestamps[cardRef.sheetName] = resp.timestamp;
+                }
+
+                currentFoundStudent = updatedStudent;
+                renderStudentCards(currentFoundStudent);
+                closeCardDetailModal();
+            } catch (err) {
+                setModalSavingState(false);
+                showModalStatus((err && err.message) ? err.message : "Gagal mengirim data ke spreadsheet.", "error");
+            }
+        });
+
+        closeModalBtn.addEventListener("click", function () {
+            closeCardDetailModal();
+        });
+
+        detailModal.addEventListener("click", function (event) {
+            if (event.target === detailModal) {
+                closeCardDetailModal();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && !detailModal.classList.contains("hidden")) {
+                closeCardDetailModal();
+            }
+        });
+
+        enterHomeBtn.addEventListener("click", function () {
+            welcomeGateView.classList.add("hidden");
+            lookupPageView.classList.remove("hidden");
+            nisInput.focus();
+        });
+
+        showWelcomeNoteBtn.addEventListener("click", function () {
+            lookupPageView.classList.add("hidden");
+            welcomeGateView.classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
